@@ -1,13 +1,13 @@
 # Word'den PDF'e
 
-Word belgelerini toplu hâlde PDF'e çeviren, pembe piksel temalı küçük bir Windows programı.
-Dönüştürmeyi bilgisayardaki Microsoft Word yapar; dosyalar internete gönderilmez.
+Word belgelerini toplu hâlde PDF'e çeviren küçük bir Windows programı.
+Dönüştürmeyi bilgisayardaki Microsoft Word yapar; dosyalar internete gönderilmez))
 
 ![Program penceresi](ekran.png)
 
 ## Özellikler
 
-- Tek tek dosya ya da bütün bir klasör eklenebilir (`.docx`, `.doc`, `.docm`, `.rtf`).
+- Tek tek dosya ya da bütün bir klasör eklenebilir (desteklenenler: `.docx`, `.doc`, `.docm`, `.rtf`).
 - Word dosyaları salt okunur açılır, değiştirilmez.
 - Var olan bir PDF'in üstüne yazılmaz; yenisi `ad (1).pdf` olarak kaydedilir.
 - Hatalı ya da parolalı bir dosya diğerlerini durdurmaz.
@@ -38,4 +38,4 @@ Kurulumdan sonra `word_pdf.pyw` dosyasına çift tıklamak da yeterlidir.
 ## Yazı tipi
 
 `piksel.ttf`, [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans) yazı tipinin Latin harflerini içerir.
-SIL Open Font License 1.1 ile dağıtılır; lisans metni `piksel-lisans.txt` dosyasındadır.
+--lisans metni `piksel-lisans.txt` dosyasındadır.--
