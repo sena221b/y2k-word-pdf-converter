@@ -1,4 +1,4 @@
-"""Görünüm: renkler, piksel yazı tipi ve piksel parçalar. Rengi değiştirmek için burası yeterli."""
+"""Rengi değiştirmek için burası yeterli."""
 import os
 import tkinter as tk
 from pathlib import Path
@@ -20,7 +20,6 @@ _YAZI_AILESI = "Pixelify Sans"
 
 
 def windows_hazirla() -> None:
-    """Pencere açılmadan önce: net görüntü ve yalnız bu programa özel yazı tipi."""
     if os.name != "nt":
         return
     import ctypes
@@ -33,7 +32,7 @@ def windows_hazirla() -> None:
 
 
 def uygula(pencere: tk.Tk) -> None:
-    """Pencerenin ve listenin renklerini, yazı tipini ayarlar."""
+  
     aile = _YAZI_AILESI if _YAZI_AILESI in font.families(pencere) else "Courier New"
     font.nametofont("TkDefaultFont").configure(family=aile, size=12)
     pencere.configure(bg=ZEMIN)
@@ -74,8 +73,7 @@ def _baslik_cubugunu_boya(pencere: tk.Tk) -> None:
 
 
 class PikselDugme(tk.Canvas):
-    """Köşeleri kesik, basınca içeri çöken düğme. Fareyle ve klavyeyle çalışır."""
-
+  
     def __init__(self, ust, yazi, komut, ana=False):
         self._yazi, self._komut, self._ana = yazi, komut, ana
         self._acik = True
@@ -136,7 +134,6 @@ class PikselDugme(tk.Canvas):
 
 
 class PikselCubuk(tk.Canvas):
-    """Blok blok dolan ilerleme çubuğu."""
 
     def __init__(self, ust):
         super().__init__(ust, bg=ZEMIN, highlightthickness=0, height=birim(ust) * 11)
