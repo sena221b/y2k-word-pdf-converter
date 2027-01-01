@@ -59,7 +59,6 @@ def word_dosyalari(klasor: Path) -> list[Path]:
 
 
 def bos_hedef(kaynak: Path, klasor: Path | None = None) -> Path:
-    """Var olan PDF'in üstüne yazmayan yol: ad.pdf, ad (1).pdf, ad (2).pdf…"""
     klasor = klasor or kaynak.parent
     hedef, sira = klasor / f"{kaynak.stem}.pdf", 1
     while hedef.exists():
