@@ -1,13 +1,11 @@
-"""Dönüştürme işleri. Arayüzden habersizdir; tek başına da kullanılabilir."""
 from pathlib import Path
 from typing import Callable, Iterable, Protocol
 
 WORD_UZANTILARI = {".docx", ".doc", ".docm", ".rtf"}
-Bildir = Callable[[Path, str, str], None]  # (dosya, durum, açıklama)
+Bildir = Callable[[Path, str, str], None]  
 
 
 class Donusturucu(Protocol):
-    """Arayüzün beklediği sözleşme. Başka bir motor yazmak için bunu sağlamak yeterli."""
 
     def __enter__(self) -> "Donusturucu": ...
     def __exit__(self, *hata) -> None: ...
@@ -15,7 +13,6 @@ class Donusturucu(Protocol):
 
 
 class WordDonusturucu:
-    """PDF'i bilgisayarda kurulu Word'e hazırlatır."""
 
     _PDF = 17
     _MAKROLARI_KAPAT = 3
@@ -26,7 +23,6 @@ class WordDonusturucu:
 
         pythoncom.CoInitialize()
         try:
-            # Ayrı bir Word açılır; o sırada açık olan belgelere dokunulmaz.
             self._word = win32com.client.DispatchEx("Word.Application")
             self._word.Visible = False
             self._word.DisplayAlerts = 0
@@ -46,8 +42,7 @@ class WordDonusturucu:
             pythoncom.CoUninitialize()
 
     def cevir(self, kaynak, hedef):
-        # Sıra: ad, dönüşüm sorusu, salt okunur, son kullanılanlar, parola.
-        # Uydurma parola, parolalı dosyada Word'ün pencere açıp beklemesini önler.
+
         belge = self._word.Documents.Open(str(kaynak), False, True, False, "?")
         try:
             belge.ExportAsFixedFormat(str(hedef), self._PDF)
@@ -56,7 +51,7 @@ class WordDonusturucu:
 
 
 def word_dosyalari(klasor: Path) -> list[Path]:
-    """Klasördeki Word dosyaları; Word'ün '~$' ile başlayan geçici dosyaları hariç."""
+
     return sorted(
         p for p in Path(klasor).iterdir()
         if p.is_file() and p.suffix.lower() in WORD_UZANTILARI and not p.name.startswith("~$")
@@ -75,7 +70,6 @@ def bos_hedef(kaynak: Path, klasor: Path | None = None) -> Path:
 
 def toplu_cevir(motor: Donusturucu, dosyalar: Iterable[Path],
                 klasor: Path | None, bildir: Bildir) -> None:
-    """Dosyaları sırayla çevirir. Bir dosyadaki hata diğerlerini durdurmaz."""
     with motor:
         for kaynak in dosyalar:
             bildir(kaynak, "suruyor", "Çevriliyor…")
