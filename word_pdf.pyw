@@ -1,4 +1,3 @@
-"""Word -> PDF. Programı başlatır: parçaları seçer ve birbirine bağlar."""
 import tkinter as tk
 
 import tema
