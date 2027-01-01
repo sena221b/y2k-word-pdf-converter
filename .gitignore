@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+
+# Kişisel belgeler yanlışlıkla yüklenmesin
+*.doc
+*.docx
+*.docm
+*.rtf
+*.pdf
