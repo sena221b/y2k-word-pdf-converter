@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 .vscode/
 
-# Kişisel belgeler yanlışlıkla yüklenmesin
+
 *.doc
 *.docx
 *.docm
