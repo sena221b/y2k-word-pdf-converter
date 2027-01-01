@@ -1,4 +1,3 @@
-"""Pencere. Ne yapılacağını bilir, dönüştürmenin nasıl yapıldığını bilmez."""
 import queue
 import threading
 import tkinter as tk
@@ -28,7 +27,6 @@ class Pencere(tk.Frame):
         self._liste_bolumu()
         kok.protocol("WM_DELETE_WINDOW", self._kapat)
 
-    # --- yerleşim ---
     def _dugme(self, ust, yazi, komut, **ek):
         dugme = tema.PikselDugme(ust, yazi, komut, **ek)
         self._dugmeler.append(dugme)
@@ -81,7 +79,6 @@ class Pencere(tk.Frame):
         self._liste.pack(side="left", fill="both", expand=True)
         self._liste.bind("<Delete>", lambda _: self._calisiyor or self._cikar())
 
-    # --- liste ---
     def ekle(self, yollar):
         for yol in (Path(y).resolve() for y in yollar):
             if yol not in self._dosyalar:
@@ -124,7 +121,6 @@ class Pencere(tk.Frame):
         self._hedef = Path(klasor) if klasor else None
         self._hedef_yazi.config(text=f"Kayıt yeri: {klasor or 'Word dosyasının yanı'}")
 
-    # --- dönüştürme ---
     def _baslat(self):
         if not self._dosyalar:
             self._bilgi.config(text="Önce en az bir Word dosyası ekle.")
@@ -138,7 +134,7 @@ class Pencere(tk.Frame):
         self.after(100, self._olaylari_isle)
 
     def _arka_plan(self, dosyalar, hedef):
-        """Ayrı iş parçacığı: pencereye dokunmaz, yalnız kuyruğa yazar."""
+
         sorun = ""
         try:
             toplu_cevir(self._motor_yap(), dosyalar, hedef, lambda *o: self._olaylar.put(o))
